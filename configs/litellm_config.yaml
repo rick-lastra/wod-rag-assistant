@@ -1,0 +1,30 @@
+model_list:
+  # Modelos de generación (evaluados uno a la vez por VRAM de RTX 4050 6 GB)
+  - model_name: qwen3.5:4b
+    litellm_params:
+      model: ollama_chat/qwen3.5:4b
+      api_base: os.environ/OLLAMA_DOCKER_BASE_URL
+  - model_name: llama3.2:3b
+    litellm_params:
+      model: ollama_chat/llama3.2:3b
+      api_base: os.environ/OLLAMA_DOCKER_BASE_URL
+  - model_name: gemma3:4b
+    litellm_params:
+      model: ollama_chat/gemma3:4b
+      api_base: os.environ/OLLAMA_DOCKER_BASE_URL
+
+  # Embeddings multilingües (ES/EN)
+  - model_name: bge-m3
+    litellm_params:
+      model: ollama/bge-m3
+      api_base: os.environ/OLLAMA_DOCKER_BASE_URL
+
+  # Clasificador de seguridad
+  - model_name: llama-guard3:1b
+    litellm_params:
+      model: ollama_chat/llama-guard3:1b
+      api_base: os.environ/OLLAMA_DOCKER_BASE_URL
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  drop_params: true
