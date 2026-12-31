@@ -1,6 +1,7 @@
 """Configuración centralizada cargada desde variables de entorno."""
 
 from pathlib import Path
+from urllib.parse import quote_plus
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -9,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
-    """Parámetros de conexión y entorno para Fase 1."""
+    """Parámetros de conexión y entorno del proyecto."""
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
@@ -33,6 +34,10 @@ class Settings(BaseSettings):
     ollama_host_base_url: str = Field(default="http://localhost:11434")
     ollama_docker_base_url: str = Field(default="http://host.docker.internal:11434")
 
+    embedding_model: str = Field(default="bge-m3")
+    embedding_dim: int = Field(default=1024, ge=1)
+    embedding_batch_size: int = Field(default=16, ge=1, le=128)
+
     @property
     def litellm_base_url(self) -> str:
         """Retorna la URL base del proxy LiteLLM."""
@@ -43,6 +48,16 @@ class Settings(BaseSettings):
         """Retorna el DSN de conexión a PostgreSQL sin exponer la clave en logs."""
         return (
             f"postgresql://{self.postgres_user}:***@"
+            f"{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+        )
+
+    @property
+    def postgres_connection_url(self) -> str:
+        """Retorna la URL real de conexión a PostgreSQL (uso interno, no imprimir)."""
+        user = quote_plus(self.postgres_user)
+        password = quote_plus(self.postgres_password)
+        return (
+            f"postgresql://{user}:{password}@"
             f"{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
 

@@ -1,0 +1,69 @@
+license_default: "CC BY-SA 4.0"
+
+wikipedia_sources:
+  # Español — pilares de CrossFit (gimnasia, halterofilia, acondicionamiento)
+  - doc_id: wp_es_crossfit
+    language: es
+    title: "CrossFit"
+  - doc_id: wp_es_halterofilia
+    language: es
+    title: "Halterofilia"
+  - doc_id: wp_es_arrancada
+    language: es
+    title: "Arrancada"
+  - doc_id: wp_es_dos_tiempos
+    language: es
+    title: "Dos tiempos"
+  - doc_id: wp_es_sentadilla
+    language: es
+    title: "Sentadilla"
+  - doc_id: wp_es_peso_muerto
+    language: es
+    title: "Peso muerto"
+  - doc_id: wp_es_burpee
+    language: es
+    title: "Burpee"
+  - doc_id: wp_es_dominada
+    language: es
+    title: "Dominada"
+  - doc_id: wp_es_pesa_rusa
+    language: es
+    title: "Pesa rusa"
+  - doc_id: wp_es_hiit
+    language: es
+    title: "Entrenamiento de intervalos de alta intensidad"
+
+  # English — CrossFit pillars (gymnastics, weightlifting, metabolic conditioning)
+  - doc_id: wp_en_crossfit
+    language: en
+    title: "CrossFit"
+  - doc_id: wp_en_crossfit_games
+    language: en
+    title: "CrossFit Games"
+  - doc_id: wp_en_olympic_weightlifting
+    language: en
+    title: "Olympic weightlifting"
+  - doc_id: wp_en_snatch
+    language: en
+    title: "Snatch (weightlifting)"
+  - doc_id: wp_en_clean_and_jerk
+    language: en
+    title: "Clean and jerk"
+  - doc_id: wp_en_squat
+    language: en
+    title: "Squat (exercise)"
+  - doc_id: wp_en_deadlift
+    language: en
+    title: "Deadlift"
+  - doc_id: wp_en_burpee
+    language: en
+    title: "Burpee (exercise)"
+  - doc_id: wp_en_pull_up
+    language: en
+    title: "Pull-up (exercise)"
+  - doc_id: wp_en_kettlebell
+    language: en
+    title: "Kettlebell"
+  - doc_id: wp_en_hiit
+    language: en
+    title: "High-intensity interval training"

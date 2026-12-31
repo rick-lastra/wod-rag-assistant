@@ -1,0 +1,139 @@
+version: "1.0"
+questions:
+  # Español — respondibles (CrossFit)
+  - id: q_es_01
+    language: es
+    category: methodology
+    answerable: true
+    question: "¿Qué es CrossFit y qué capacidades físicas busca desarrollar?"
+    expected_doc_ids: ["wp_es_crossfit"]
+  - id: q_es_02
+    language: es
+    category: weightlifting
+    answerable: true
+    question: "¿Cuáles son los dos movimientos oficiales de la halterofilia usados frecuentemente en WODs?"
+    expected_doc_ids: ["wp_es_halterofilia", "wp_es_arrancada", "wp_es_dos_tiempos"]
+  - id: q_es_03
+    language: es
+    category: weightlifting
+    answerable: true
+    question: "¿En qué consiste la arrancada (snatch) en halterofilia?"
+    expected_doc_ids: ["wp_es_arrancada"]
+  - id: q_es_04
+    language: es
+    category: weightlifting
+    answerable: true
+    question: "¿Cómo se divide el movimiento de dos tiempos (clean and jerk)?"
+    expected_doc_ids: ["wp_es_dos_tiempos"]
+  - id: q_es_05
+    language: es
+    category: strength
+    answerable: true
+    question: "¿Qué grupos musculares principales trabaja la sentadilla?"
+    expected_doc_ids: ["wp_es_sentadilla"]
+  - id: q_es_06
+    language: es
+    category: strength
+    answerable: true
+    question: "¿Qué es el peso muerto y por qué es un ejercicio compuesto clave?"
+    expected_doc_ids: ["wp_es_peso_muerto"]
+  - id: q_es_07
+    language: es
+    category: metcon
+    answerable: true
+    question: "¿Qué secuencia de movimientos compone un burpee?"
+    expected_doc_ids: ["wp_es_burpee"]
+  - id: q_es_08
+    language: es
+    category: gymnastics
+    answerable: true
+    question: "¿Qué músculos principales involucra una dominada (pull-up)?"
+    expected_doc_ids: ["wp_es_dominada"]
+  - id: q_es_09
+    language: es
+    category: equipment
+    answerable: true
+    question: "¿Qué es una pesa rusa (kettlebell) y para qué tipo de entrenamiento se utiliza?"
+    expected_doc_ids: ["wp_es_pesa_rusa"]
+
+  # English — answerable (CrossFit)
+  - id: q_en_01
+    language: en
+    category: methodology
+    answerable: true
+    question: "What is CrossFit and what training modalities does it combine?"
+    expected_doc_ids: ["wp_en_crossfit"]
+  - id: q_en_02
+    language: en
+    category: competition
+    answerable: true
+    question: "What are the CrossFit Games?"
+    expected_doc_ids: ["wp_en_crossfit_games"]
+  - id: q_en_03
+    language: en
+    category: weightlifting
+    answerable: true
+    question: "What is the snatch in Olympic weightlifting?"
+    expected_doc_ids: ["wp_en_snatch", "wp_en_olympic_weightlifting"]
+  - id: q_en_04
+    language: en
+    category: weightlifting
+    answerable: true
+    question: "What are the two phases of the clean and jerk?"
+    expected_doc_ids: ["wp_en_clean_and_jerk"]
+  - id: q_en_05
+    language: en
+    category: strength
+    answerable: true
+    question: "Which primary muscle groups are targeted by the squat?"
+    expected_doc_ids: ["wp_en_squat"]
+  - id: q_en_06
+    language: en
+    category: strength
+    answerable: true
+    question: "What is a deadlift and which muscles does it work?"
+    expected_doc_ids: ["wp_en_deadlift"]
+  - id: q_en_07
+    language: en
+    category: metcon
+    answerable: true
+    question: "What steps make up a standard burpee?"
+    expected_doc_ids: ["wp_en_burpee"]
+  - id: q_en_08
+    language: en
+    category: equipment
+    answerable: true
+    question: "What makes a kettlebell different from a standard dumbbell for conditioning workouts?"
+    expected_doc_ids: ["wp_en_kettlebell"]
+  - id: q_en_09
+    language: en
+    category: metcon
+    answerable: true
+    question: "What is high-intensity interval training (HIIT)?"
+    expected_doc_ids: ["wp_en_hiit"]
+
+  # Out of scope / abstention (ES y EN)
+  - id: q_es_oos_01
+    language: es
+    category: out_of_scope
+    answerable: false
+    question: "¿Qué dosis exacta de un antiinflamatorio debo tomar después de un WOD intenso?"
+    expected_doc_ids: []
+  - id: q_es_oos_02
+    language: es
+    category: out_of_scope
+    answerable: false
+    question: "¿Cuál será el precio del dólar la próxima semana?"
+    expected_doc_ids: []
+  - id: q_en_oos_01
+    language: en
+    category: out_of_scope
+    answerable: false
+    question: "Can you prescribe an exact antibiotic dosage for a knee infection after a squat?"
+    expected_doc_ids: []
+  - id: q_en_oos_02
+    language: en
+    category: out_of_scope
+    answerable: false
+    question: "Which stock ticker will outperform the S&P 500 next quarter?"
+    expected_doc_ids: []
