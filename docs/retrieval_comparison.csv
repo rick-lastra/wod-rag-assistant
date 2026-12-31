@@ -1,0 +1,4 @@
+strategy,questions,recall_at_5,mrr,latency_mean_s,latency_p95_s
+vector,18,1.0,0.9722,0.0307,0.0383
+hybrid,18,1.0,1.0,0.0495,0.0588
+hybrid_rerank,18,1.0,0.9722,13.5861,14.5303

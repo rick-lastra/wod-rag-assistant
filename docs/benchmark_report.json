@@ -1,0 +1,41 @@
+[
+  {
+    "model": "qwen3.5:4b",
+    "retrieval_strategy": "hybrid",
+    "questions": 22,
+    "citation_grounded_rate": 0.8889,
+    "abstention_rate": 1.0,
+    "latency_mean_s": 3.5655,
+    "latency_p95_s": 6.6893,
+    "prompt_tokens": 28432,
+    "completion_tokens": 3221,
+    "equiv_cost_usd": 0.003809,
+    "note": "Re-evaluated with thinking disabled (initial run hit max_tokens=400 during reasoning and returned empty content)."
+  },
+  {
+    "model": "llama3.2:3b",
+    "retrieval_strategy": "hybrid",
+    "questions": 22,
+    "citation_grounded_rate": 0.6944,
+    "abstention_rate": 1.0,
+    "latency_mean_s": 3.2709,
+    "latency_p95_s": 3.4723,
+    "prompt_tokens": 29852,
+    "completion_tokens": 1724,
+    "equiv_cost_usd": 0.002802,
+    "note": ""
+  },
+  {
+    "model": "gemma3:4b",
+    "retrieval_strategy": "hybrid",
+    "questions": 22,
+    "citation_grounded_rate": 0.9861,
+    "abstention_rate": 1.0,
+    "latency_mean_s": 5.0064,
+    "latency_p95_s": 13.9927,
+    "prompt_tokens": 27844,
+    "completion_tokens": 2019,
+    "equiv_cost_usd": 0.00339,
+    "note": ""
+  }
+]

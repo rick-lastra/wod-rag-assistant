@@ -1,26 +1,33 @@
-.PHONY: help sync format lint test up down logs ps check-stack init-db fetch-corpus ingest validate-eval clean
+.PHONY: help sync sync-rerank format lint test up down logs ps check-stack init-db fetch-corpus ingest validate-eval bench-retrieval bench-llm mlflow-ui clean
 
 UV ?= uv
 
 help:
-	@echo "Comandos disponibles (Fases 1-2):"
-	@echo "  make sync           - Instala dependencias reproducibles con uv"
-	@echo "  make format         - Formatea código con ruff"
-	@echo "  make lint           - Ejecuta linter y check de formato con ruff"
-	@echo "  make test           - Ejecuta pruebas offline con pytest"
-	@echo "  make up             - Levanta PostgreSQL + pgvector y LiteLLM"
-	@echo "  make down           - Detiene los servicios de Docker Compose"
-	@echo "  make logs           - Muestra logs de Docker Compose"
-	@echo "  make ps             - Lista el estado de los contenedores"
-	@echo "  make check-stack    - Verifica PostgreSQL, extensiones, LiteLLM y Ollama"
-	@echo "  make init-db        - Aplica el esquema SQL de RAG en PostgreSQL"
-	@echo "  make fetch-corpus   - Descarga corpus Wikipedia ES/EN a data/raw/"
-	@echo "  make ingest         - Fragmenta e ingesta idempotentemente con bge-m3"
-	@echo "  make validate-eval  - Valida el set de referencia contra PostgreSQL"
-	@echo "  make clean          - Limpia cachés locales de Python/pytest/ruff"
+	@echo "Comandos disponibles (Fases 1-3):"
+	@echo "  make sync            - Instala dependencias base con uv"
+	@echo "  make sync-rerank     - Instala extra opcional para reranker en CPU"
+	@echo "  make format          - Formatea código con ruff"
+	@echo "  make lint            - Ejecuta linter y check de formato con ruff"
+	@echo "  make test            - Ejecuta pruebas offline con pytest"
+	@echo "  make up              - Levanta PostgreSQL + pgvector y LiteLLM"
+	@echo "  make down            - Detiene los servicios de Docker Compose"
+	@echo "  make logs            - Muestra logs de Docker Compose"
+	@echo "  make ps              - Lista el estado de los contenedores"
+	@echo "  make check-stack     - Verifica PostgreSQL, extensiones, LiteLLM y Ollama"
+	@echo "  make init-db         - Aplica el esquema SQL de RAG en PostgreSQL"
+	@echo "  make fetch-corpus    - Descarga corpus CrossFit Wikipedia ES/EN a data/raw/"
+	@echo "  make ingest          - Fragmenta e ingesta idempotentemente con bge-m3"
+	@echo "  make validate-eval   - Valida el set de referencia contra PostgreSQL"
+	@echo "  make bench-retrieval - Compara vector vs hybrid vs hybrid_rerank"
+	@echo "  make bench-llm       - Compara los 3 LLMs (uno a la vez; usa MODEL=<name> para uno solo)"
+	@echo "  make mlflow-ui       - Abre MLflow UI local (sqlite:///mlflow.db)"
+	@echo "  make clean           - Limpia cachés locales de Python/pytest/ruff"
 
 sync:
 	$(UV) sync --dev
+
+sync-rerank:
+	$(UV) sync --dev --extra rerank
 
 format:
 	$(UV) run ruff format src scripts tests
@@ -59,6 +66,15 @@ ingest:
 
 validate-eval:
 	$(UV) run python scripts/validate_eval_set.py
+
+bench-retrieval:
+	$(UV) run python scripts/run_retrieval_benchmark.py
+
+bench-llm:
+	$(UV) run python scripts/run_llm_benchmark.py $(if $(MODEL),--model $(MODEL),--all-models)
+
+mlflow-ui:
+	$(UV) run mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 
 clean:
 	rm -rf .pytest_cache .ruff_cache

@@ -1,0 +1,4 @@
+model,retrieval_strategy,questions,citation_grounded_rate,abstention_rate,latency_mean_s,latency_p95_s,prompt_tokens,completion_tokens,equiv_cost_usd,note
+qwen3.5:4b,hybrid,22,0.8889,1.0,3.5655,6.6893,28432,3221,0.003809,Re-evaluated with thinking disabled (initial run hit max_tokens=400 during reasoning and returned empty content).
+llama3.2:3b,hybrid,22,0.6944,1.0,3.2709,3.4723,29852,1724,0.002802,
+gemma3:4b,hybrid,22,0.9861,1.0,5.0064,13.9927,27844,2019,0.00339,

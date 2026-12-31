@@ -1,0 +1,36 @@
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "wod-rag-benchmark"
+
+retrieval:
+  top_k: 5
+  candidate_k: 10
+  rrf_k: 60
+  strategies:
+    - vector
+    - hybrid
+    - hybrid_rerank
+  reranker:
+    model_name: "BAAI/bge-reranker-v2-m3"
+    device: "cpu"
+    batch_size: 16
+    max_length: 512
+
+generation:
+  retrieval_strategy: "hybrid"
+  temperature: 0.0
+  max_tokens: 400
+  timeout_s: 120.0
+  models:
+    - name: "qwen3.5:4b"
+      ref_input_usd_per_1m: 0.10
+      ref_output_usd_per_1m: 0.30
+      extra_params:
+        think: false
+      note: "Re-evaluated with thinking disabled (initial run hit max_tokens=400 during reasoning and returned empty content)."
+    - name: "llama3.2:3b"
+      ref_input_usd_per_1m: 0.08
+      ref_output_usd_per_1m: 0.24
+    - name: "gemma3:4b"
+      ref_input_usd_per_1m: 0.10
+      ref_output_usd_per_1m: 0.30
