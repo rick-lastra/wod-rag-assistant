@@ -120,7 +120,31 @@ wod-rag-assistant/
 
 ---
 
-## 7. Reproducir paso a paso
+## 7. Evidencia de ejecución (`docs/capturas/`)
+
+<details>
+<summary>Ver evidencias de ejecución (7 capturas)</summary>
+
+### Pipeline de calidad (`make pipeline`) y salud del stack (`make check-stack`)
+![Pipeline de calidad y pruebas offline](docs/capturas/01-pipeline-tests.png)
+![Salud del stack PostgreSQL, LiteLLM y Ollama](docs/capturas/02-stack-health.png)
+
+### Tracking y comparativa en MLflow
+![Runs de recuperación y generación en MLflow](docs/capturas/03-mlflow-benchmark.png)
+
+### FastAPI Swagger y respuesta real vía NestJS Gateway
+![Swagger UI de FastAPI](docs/capturas/04-fastapi-swagger.png)
+![Respuesta real de chat vía NestJS Gateway](docs/capturas/05-chat-gateway-response.png)
+
+### Infraestructura en Docker (`--profile app`)
+![Estado de contenedores con docker compose ps](docs/capturas/06-docker-compose-ps.png)
+![Contenedores activos en Docker Desktop](docs/capturas/06-docker-desktop.png)
+
+</details>
+
+---
+
+## 8. Reproducir paso a paso
 
 ```bash
 cp .env.example .env
@@ -156,7 +180,7 @@ docker compose --profile app up -d --build
 
 ---
 
-## 8. Contrato de uso (`POST /api/chat`)
+## 9. Contrato de uso (`POST /api/chat`)
 
 ```bash
 curl -sS http://127.0.0.1:3000/api/chat \
@@ -200,7 +224,7 @@ Respuesta real obtenida en WSL2:
 
 ---
 
-## 9. Próximos pasos (Fase 6 opcional)
+## 10. Próximos pasos (Fase 6 opcional)
 
 - CI/CD con GitHub Actions (`ruff`, `pytest`, build Docker y `gateway`).
 - Despliegue económico / Azure AI Foundry y umbral automático de calidad (*Quality Gate*).
@@ -208,8 +232,8 @@ Respuesta real obtenida en WSL2:
 
 ---
 
-## 10. Autor y créditos
+## 11. Autor y créditos
 
-- **Autor:** Rick Lastra (`rick-lastra`)
+- **Autor:** Ricardo Lastra
 - **Caso de uso:** Asistente RAG bilingüe (ES/EN) sobre CrossFit con citas, guardrails y evaluación
 - **Fecha:** Enero 2027
