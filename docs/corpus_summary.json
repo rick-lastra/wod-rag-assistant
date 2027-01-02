@@ -1,13 +1,13 @@
 {
   "documents_processed": 21,
   "chunks_total": 621,
-  "chunks_upserted": 17,
-  "chunks_skipped": 604,
+  "chunks_upserted": 0,
+  "chunks_skipped": 621,
   "chunks_deleted": 0,
   "by_language": {
     "es": 10,
     "en": 11
   },
   "embedding_model": "bge-m3",
-  "generated_at": "2026-12-31T03:29:10.154649+00:00"
+  "generated_at": "2026-12-31T03:33:33.544556+00:00"
 }

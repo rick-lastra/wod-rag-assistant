@@ -38,6 +38,12 @@ class Settings(BaseSettings):
     embedding_dim: int = Field(default=1024, ge=1)
     embedding_batch_size: int = Field(default=16, ge=1, le=128)
 
+    default_chat_model: str = Field(default="qwen3.5:4b")
+    safety_model: str = Field(default="llama-guard3:1b")
+    default_retrieval_strategy: str = Field(default="hybrid")
+    default_top_k: int = Field(default=5, ge=1, le=20)
+    enable_safety_classifier: bool = Field(default=True)
+
     @property
     def litellm_base_url(self) -> str:
         """Retorna la URL base del proxy LiteLLM."""

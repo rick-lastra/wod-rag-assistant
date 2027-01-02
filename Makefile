@@ -1,9 +1,9 @@
-.PHONY: help sync sync-rerank format lint test up down logs ps check-stack init-db fetch-corpus ingest validate-eval bench-retrieval bench-llm mlflow-ui clean
+.PHONY: help sync sync-rerank format lint test up down logs ps check-stack init-db fetch-corpus ingest validate-eval bench-retrieval bench-llm mlflow-ui run-api eval-safety gateway-install gateway-build gateway-start clean
 
 UV ?= uv
 
 help:
-	@echo "Comandos disponibles (Fases 1-3):"
+	@echo "Comandos disponibles (Fases 1-4):"
 	@echo "  make sync            - Instala dependencias base con uv"
 	@echo "  make sync-rerank     - Instala extra opcional para reranker en CPU"
 	@echo "  make format          - Formatea código con ruff"
@@ -19,8 +19,13 @@ help:
 	@echo "  make ingest          - Fragmenta e ingesta idempotentemente con bge-m3"
 	@echo "  make validate-eval   - Valida el set de referencia contra PostgreSQL"
 	@echo "  make bench-retrieval - Compara vector vs hybrid vs hybrid_rerank"
-	@echo "  make bench-llm       - Compara los 3 LLMs (uno a la vez; usa MODEL=<name> para uno solo)"
+	@echo "  make bench-llm       - Compara los 3 LLMs (uno a la vez; MODEL=<name>)"
 	@echo "  make mlflow-ui       - Abre MLflow UI local (sqlite:///mlflow.db)"
+	@echo "  make run-api         - Inicia FastAPI en http://127.0.0.1:8000"
+	@echo "  make eval-safety     - Evalúa ataques bloqueados y falsos bloqueos"
+	@echo "  make gateway-install - Instala dependencias del gateway NestJS"
+	@echo "  make gateway-build   - Compila el gateway NestJS (TypeScript)"
+	@echo "  make gateway-start   - Inicia el gateway NestJS en http://127.0.0.1:3000"
 	@echo "  make clean           - Limpia cachés locales de Python/pytest/ruff"
 
 sync:
@@ -75,6 +80,21 @@ bench-llm:
 
 mlflow-ui:
 	$(UV) run mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+
+run-api:
+	$(UV) run uvicorn wod_rag.api:create_app --factory --host 127.0.0.1 --port 8000 --reload
+
+eval-safety:
+	$(UV) run python scripts/run_safety_eval.py
+
+gateway-install:
+	cd gateway && npm install
+
+gateway-build:
+	cd gateway && npm run build
+
+gateway-start:
+	cd gateway && npm run start:prod
 
 clean:
 	rm -rf .pytest_cache .ruff_cache
