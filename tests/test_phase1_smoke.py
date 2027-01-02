@@ -58,6 +58,8 @@ def test_docker_compose_forbids_latest_tag() -> None:
     assert "postgres" in data["services"]
     assert "litellm" in data["services"]
     for name, service in data["services"].items():
+        if "build" in service:
+            continue
         image = str(service.get("image", ""))
-        assert image, f"Servicio sin imagen: {name}"
+        assert image, f"Servicio sin imagen ni build: {name}"
         assert ":latest" not in image, f"No se permite :latest en {name}: {image}"

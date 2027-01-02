@@ -47,5 +47,31 @@ services:
       retries: 5
       start_period: 20s
 
+  api:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wod-rag-api
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-wod_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:-wod_rag}
+      LITELLM_HOST: litellm
+      LITELLM_PORT: 4000
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Defina LITELLM_MASTER_KEY en .env}
+      DEFAULT_CHAT_MODEL: ${DEFAULT_CHAT_MODEL:-qwen3.5:4b}
+      ENABLE_SAFETY_CLASSIFIER: ${ENABLE_SAFETY_CLASSIFIER:-true}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+
 volumes:
   pgdata:

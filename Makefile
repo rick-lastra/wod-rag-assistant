@@ -1,4 +1,4 @@
-.PHONY: help sync sync-rerank format lint test up down logs ps check-stack init-db fetch-corpus ingest validate-eval bench-retrieval bench-llm mlflow-ui run-api eval-safety gateway-install gateway-build gateway-start clean
+.PHONY: help sync sync-rerank format lint test pipeline up down logs ps check-stack init-db fetch-corpus ingest validate-eval bench-retrieval bench-llm mlflow-ui run-api eval-safety gateway-install gateway-build gateway-start clean
 
 UV ?= uv
 
@@ -44,6 +44,9 @@ lint:
 
 test:
 	$(UV) run pytest
+
+pipeline:
+	bash scripts/run_pipeline.sh
 
 up:
 	docker compose up -d
